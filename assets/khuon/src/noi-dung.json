@@ -1,0 +1,18 @@
+{
+  "tong": 12,
+  "mau": {"nen": "#2f3036", "chinh": "#1fae9c", "phu": "#8d3a5c"},
+  "chu": {"tieuDe": "RobotoSlab", "than": "Montserrat"},
+  "nhac": {"file": "", "bpm": 120, "lech": 0, "amLuong": [[0, 0.4]], "ha": 0.6},
+  "canh": [
+    {"id": "mo", "o": 0, "anh": "mo", "nen": "#2f3036",
+     "ngang": [{"t": 0, "x": 380, "y": 300, "z": 1.6, "ry": 10}, {"t": 5, "x": 380, "y": 450, "z": 1.1, "ry": -5}],
+     "doc": [{"t": 0, "x": 380, "y": 330, "z": 1.7, "ry": 10}, {"t": 5, "x": 380, "y": 460, "z": 1.3, "ry": -5}],
+     "so": {"so": "1", "duoi": "con số chính", "tu": 0.8, "den": 3.2, "mau": "#8d3a5c", "ben": "phai"},
+     "roi": [], "vat": []},
+    {"id": "ket", "o": 3, "loai": "ket"}
+  ],
+  "loi": [{"hien": ["Câu mở đầu."], "doc": "Câu mở đầu.", "tai": 0.5, "nghi": 0.5}],
+  "tieng": [],
+  "ket": {"bia": "mo", "to": ["mo"], "nen": "#1fae9c", "tieuDe": ["Tên tài liệu"],
+    "dong": [{"chu": "Dòng giới thiệu", "tai": 3, "kieu": "thuong"}], "nho": ["Giọng đọc được tạo bằng AI."], "nhoTai": 4, "qr": "", "qrChu": ""}
+}

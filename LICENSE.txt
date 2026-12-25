@@ -1,0 +1,30 @@
+PDF THÀNH VIDEO - ĐIỀU KHOẢN SỬ DỤNG
+Bản quyền (c) 2026 Nguyễn Đức Duy Anh
+
+1. Miễn phí. Bạn được dùng skill này miễn phí và được chia sẻ nguyên vẹn (gồm cả file này).
+   Video bạn làm ra bằng skill là của bạn, kể cả khi dùng cho công việc có thu phí.
+
+2. Được sửa code. Bạn được xem, sửa để dùng cho mình, và gửi bản sửa cho tác giả (ví dụ Pull
+   Request). Bạn cũng được chia sẻ bản đã sửa, với điều kiện:
+   a) chia sẻ miễn phí;
+   b) giữ nguyên file này và dòng "Bản quyền (c) ... Nguyễn Đức Duy Anh";
+   c) ghi rõ đây là bản đã sửa đổi, người sửa là ai, và dẫn link về bản gốc;
+   d) không giới thiệu bản đã sửa là bản chính thức của tác giả.
+   Khi gửi bản sửa, bạn đồng ý để tác giả đưa phần đó vào skill theo đúng các điều khoản này.
+
+3. Không bán lại. Không được bán, cho thuê, thu phí tải về, hoặc đóng gói skill này (kể cả bản đã
+   sửa) vào sản phẩm hay dịch vụ có thu phí khi chưa được tác giả đồng ý bằng văn bản (tin nhắn
+   cũng được).
+
+4. Quyền với tài liệu, giọng nói và nhạc. Chỉ dùng với tài liệu, giọng đọc và nhạc mà bạn có quyền
+   sử dụng. Người dùng tự chịu trách nhiệm về nội dung video mình làm và đăng.
+
+5. Không bảo hành. Skill được cung cấp "nguyên trạng". Tác giả không chịu trách nhiệm về mất mát
+   dữ liệu hay hư hỏng phát sinh khi sử dụng.
+
+6. Phần mềm bên thứ ba KHÔNG nằm trong gói này, do người dùng tự cài và theo giấy phép riêng:
+   Remotion (miễn phí cho cá nhân và nhóm nhỏ, công ty có thể phải mua giấy phép), Calibre (GPL v3),
+   FFmpeg, Microsoft Office hoặc LibreOffice, CIT Voice Studio, faster-whisper.
+
+7. Độc lập. Skill không liên kết, không được tài trợ hay xác nhận bởi Anthropic, Remotion, Adobe,
+   Microsoft, Calibre, TikTok hay Cường IT. Các tên này chỉ dùng để mô tả khả năng tương thích.
