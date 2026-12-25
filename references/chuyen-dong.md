@@ -34,6 +34,8 @@ const DuongChay: React.FC<{canh: Canh; doc: boolean}> = ({canh, doc}) => {
 export const CANH_RIENG = {duongChay: DuongChay};
 ```
 
+Hình đã tách dùng lại được trong cảnh riêng: `<MayQuay ... vaNen><HinhVat v={{ten: 'mattroi', quay: 12}} anh="vong" dau={dauO(canh.o)} /></MayQuay>`.
+
 Tháp sáng dần: mỗi tầng một `<path>` màu tối, `opacity` từ 0,62 về 0 đúng lúc lời nhắc tới tầng đó.
 Tách đôi: vẽ cùng một PNG hai lần (đặt theo `VAT[anh][ten]` nhân `U`), mỗi lần một `clipPath: polygon(...)` chung đường gãy, rồi xoay hai nửa ngược chiều quanh đáy; nền dùng `vaNen`.
 

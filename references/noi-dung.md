@@ -7,6 +7,7 @@ Mọi `x`, `y`, `tam`, `bk` theo đơn vị trang (cao 900). `tai` tính bằng 
 | `tong` | Độ dài phim (giây) |
 | `mau` | `nen`, `chinh`, `phu`: lấy từ tài liệu |
 | `chu` | `tieuDe`, `than`: RobotoSlab, Montserrat, Lora, BeVietnamPro |
+| `giong` | Không bắt buộc: giọng riêng cho dự án này, bỏ trống thì theo `cau_hinh.json` |
 | `nhac` | `file` trong `public/am`, `bpm` và `lech` từ `do_nhip.py`, `amLuong` [[giây, mức]...], `ha` = phần nhạc hạ xuống khi có lời (0,4-0,75) |
 
 **`canh[]`** (cảnh cuối là `{"id":"ket","o":16,"loai":"ket"}`)

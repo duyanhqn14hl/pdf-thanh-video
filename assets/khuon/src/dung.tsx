@@ -4,7 +4,7 @@ import {loadFont as slab} from '@remotion/google-fonts/RobotoSlab';
 import {loadFont as mont} from '@remotion/google-fonts/Montserrat';
 import {loadFont as lora} from '@remotion/google-fonts/Lora';
 import {loadFont as bevn} from '@remotion/google-fonts/BeVietnamPro';
-import {FPS, Khoa, N, So, dauO} from './kieu';
+import {FPS, Khoa, N, So, Vat, dauO} from './kieu';
 import trangTho from './trang.json';
 import vatTho from './vat.json';
 // Chi dung font co du dau tieng Viet. Them font: import nhu tren roi them vao bang nay.
@@ -92,4 +92,20 @@ export const Quet: React.FC<{tai: number; mau: string; doc: boolean}> = ({tai, m
   if (f < -9 || f > 10) return null;
   const p = interpolate(f, [-9, 0, 1, 10], [-115, 0, 0, 115], {...kep, easing: Easing.inOut(Easing.quad)});
   return <AbsoluteFill style={{background: mau, transform: doc ? `translateY(${-p}%)` : `translateX(${-p}%)`, boxShadow: '0 0 120px rgba(0,0,0,.5)'}} />;
+};
+
+/** Hinh da tach khoi trang. Dat trong MayQuay co vaNen. dau = giay bat dau canh, de dap dung nhip nhac */
+export const HinhVat: React.FC<{v: Vat; anh: string; dau: number}> = ({v, anh, dau}) => {
+  const f = useCurrentFrame(), t = f / FPS, h = VAT[anh]?.[v.ten];
+  if (!h) return null;
+  const nang = v.nang ? bat(f, 5, FPS) : 0, src = anhTrang(`${anh}_${v.ten}.png`), ox = (h.cx - h.x) * U, oy = (h.cy - h.y) * U;
+  const b = v.bay ? interpolate(t, [v.bay[2], v.bay[3]], [0, 1], {...kep, easing: Easing.bezier(0.5, 0, 0.2, 1)}) : 0;
+  const day: React.CSSProperties = {position: 'absolute', width: '100%', height: '100%'};
+  return (
+    <div style={{position: 'absolute', left: h.x * U, top: h.y * U, width: h.w * U, height: h.h * U, transformOrigin: `${ox}px ${oy}px`,
+      transform: `translate(${(v.bay?.[0] ?? 0) * b * U}px, ${(v.bay?.[1] ?? 0) * b * U - nang * 14}px) scale(${1 + nang * 0.03 + nhipDap(t + dau) * (v.nhip ?? 0)})`, filter: `drop-shadow(0 ${8 + nang * 34}px ${10 + nang * 34}px rgba(20,25,40,.34))`}}>
+      <Img src={src} style={{...day, transformOrigin: `${ox}px ${oy}px`, transform: `rotate(${(v.quay ?? 0) * t}deg)`}} />
+      {v.quay && v.tinh ? <Img src={src} style={{...day, clipPath: `circle(${h.r * v.tinh * U}px at ${ox}px ${oy}px)`}} /> : null}
+    </div>
+  );
 };

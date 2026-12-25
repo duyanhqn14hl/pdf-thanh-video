@@ -1,24 +1,9 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {Canh, DAI, FPS, N, Vat, dauO, s} from './kieu';
-import {MayQuay, PhuDe, Quet, SoLon, TRANG, U, VAT, anhTrang, bat, kep, nhipDap} from './dung';
+import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {Canh, DAI, FPS, N, dauO, s} from './kieu';
+import {HinhVat, MayQuay, PhuDe, Quet, SoLon, TRANG, U, kep} from './dung';
 import {CANH_RIENG} from './CanhRieng';
 import {Ket} from './Ket';
-
-const HinhVat: React.FC<{v: Vat; anh: string; dau: number}> = ({v, anh, dau}) => {
-  const f = useCurrentFrame(), t = f / FPS, h = VAT[anh]?.[v.ten];
-  if (!h) return null;
-  const nang = v.nang ? bat(f, 5, FPS) : 0, src = anhTrang(`${anh}_${v.ten}.png`), ox = (h.cx - h.x) * U, oy = (h.cy - h.y) * U;
-  const b = v.bay ? interpolate(t, [v.bay[2], v.bay[3]], [0, 1], {...kep, easing: Easing.bezier(0.5, 0, 0.2, 1)}) : 0;
-  const day: React.CSSProperties = {position: 'absolute', width: '100%', height: '100%'};
-  return (
-    <div style={{position: 'absolute', left: h.x * U, top: h.y * U, width: h.w * U, height: h.h * U, transformOrigin: `${ox}px ${oy}px`,
-      transform: `translate(${(v.bay?.[0] ?? 0) * b * U}px, ${(v.bay?.[1] ?? 0) * b * U - nang * 14}px) scale(${1 + nang * 0.03 + nhipDap(t + dau) * (v.nhip ?? 0)})`, filter: `drop-shadow(0 ${8 + nang * 34}px ${10 + nang * 34}px rgba(20,25,40,.34))`}}>
-      <Img src={src} style={{...day, transformOrigin: `${ox}px ${oy}px`, transform: `rotate(${(v.quay ?? 0) * t}deg)`}} />
-      {v.quay && v.tinh ? <Img src={src} style={{...day, clipPath: `circle(${h.r * v.tinh * U}px at ${ox}px ${oy}px)`}} /> : null}
-    </div>
-  );
-};
 
 const CanhTrang: React.FC<{canh: Canh; doc: boolean}> = ({canh: c, doc}) => {
   const t = useCurrentFrame() / FPS, anh = c.anh ?? '', kho = TRANG[anh] ?? {w: 760, h: 900}, vat = c.vat ?? [];

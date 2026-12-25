@@ -6,3 +6,4 @@ evals/
 *.mp4
 *.mp3
 *.wav
+!demo/*.mp4

@@ -4,6 +4,10 @@ Skill cho [Claude Code](https://claude.com/claude-code): đưa vào một cuốn
 
 *A Claude Code skill that turns PDF, Word, PowerPoint or EPUB files into short narrated Vietnamese videos, in 16:9 and 9:16. Instructions are in Vietnamese.*
 
+![Demo: tài liệu PDF 3 trang biến thành video](demo/demo.gif)
+
+Demo trên dựng từ [một file PDF 3 trang](demo/giot-nuoc.pdf) do mình tự biên soạn. Bản có tiếng: [video ngang](demo/demo-16x9.mp4) · [video dọc](demo/demo-9x16.mp4). Giọng đọc trong demo được tạo bằng AI; nhạc: Cat Walk của Arulo (Mixkit).
+
 ## Làm được gì
 
 - **Đọc** PDF (kể cả bản scan), Word, PowerPoint, EPUB

@@ -15,10 +15,10 @@ def goi(duong, du_lieu=None):
 
 def main():
     if len(sys.argv) < 2: loi(__doc__)
-    da = Path(sys.argv[1]); D = da / "giong"; D.mkdir(exist_ok=True); L = doc_json(da / "src/noi-dung.json")["loi"]
+    da = Path(sys.argv[1]); D = da / "giong"; D.mkdir(exist_ok=True); nd = doc_json(da / "src/noi-dung.json"); L = nd["loi"]
     chon = range(1, len(L) + 1) if sys.argv[2:] == ["all"] else [int(x) for x in sys.argv[2:]]
     if chon:
-        ds = [v["id"] for v in json.loads(goi("/voices"))]; giong = cau_hinh().get("giong") or ds[0]
+        ds = [v["id"] for v in json.loads(goi("/voices"))]; giong = nd.get("giong") or cau_hinh().get("giong") or ds[0]
         if giong not in ds: loi(f"Không có giọng '{giong}'. Đang có: {', '.join(ds)}")
         for n in chon:
             c = L[n - 1]; b = goi("/api/tts/generate", {"text": c.get("doc") or " ".join(c["hien"]), "voice_id": giong, "speed": c.get("toc", 1.0), "temperature": .6, "format": "wav"})

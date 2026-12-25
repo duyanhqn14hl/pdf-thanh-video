@@ -1,7 +1,7 @@
 """Tach hinh ra khoi trang de cho no chuyen dong, va va lai nen phia sau.  python tach_hinh.py <du an> <mo ta.json>
 {"anh":"viec","vat":[
   {"ten":"rang1","kieu":"tron","tam":[265,625],"bk":124},          hinh tron/banh rang: lay theo mau quanh tam
-  {"ten":"tim","kieu":"khac_nen","hop":[770,90,1512,840],"nen":[1480,120]},  moi thu khac mau nen trong hop
+  {"ten":"tim","kieu":"khac_nen","hop":[770,90,1512,840],"nen":[1480,120]},  moi thu khac mau nen trong hop; them "gop":true de giu ca cac manh roi
   {"ten":"the","kieu":"da_giac","diem":[[10,10],[200,10],[200,90]]}]}
 Toa do theo don vi trang (cao 900). Ra: public/trang/<anh>_<ten>.png, <anh>_nen.jpg, src/vat.json, xem_tach.jpg"""
 import json, sys
@@ -37,7 +37,7 @@ def main():
             m[y0:y1, x0:x1] = np.abs(i[y0:y1, x0:x1] - c).sum(2) > v.get("lech", 90)
         else: loi(f"Không có kiểu {v['kieu']}")
         if v["kieu"] != "da_giac":
-            m = N.binary_fill_holes(lon_nhat(N.binary_opening(N.binary_closing(m, iterations=4), iterations=4)))
+            m = N.binary_opening(N.binary_closing(m, iterations=4), iterations=4); m = N.binary_fill_holes(m if v.get("gop") else lon_nhat(m))
         if m.sum() < 400: loi(f"Vật '{v['ten']}' tách ra gần như rỗng, xem lại toạ độ hoặc 'lech'")
         ys, xs = np.where(m); b = [max(0, xs.min() - 6), max(0, ys.min() - 6), min(W, xs.max() + 7), min(H, ys.max() + 7)]
         A = Image.fromarray((m * 255).astype("u1")).filter(ImageFilter.GaussianBlur(1.6))
